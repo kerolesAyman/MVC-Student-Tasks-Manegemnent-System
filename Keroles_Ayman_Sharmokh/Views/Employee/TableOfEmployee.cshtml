@@ -1,0 +1,35 @@
+﻿@model IEnumerable<Keroles_Ayman_Sharmokh.Models.Employee>
+@{
+    ViewData["Title"] = "TableOfEmployee";
+}
+
+<h1>TableOfEmployee</h1>
+
+<table class="table table-bordered table-borderless">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>phone</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model)
+        {
+            <tr>
+                <td>@e.Emp_id</td>
+                <td>@e.Emp_Name</td>
+                <td>@e.Emp_Email</td>
+                <td>@e.Emp_Phone</td>
+                <td>
+                    <a asp-action="UpdateOfEmployee" asp-controller="Employee" asp-route-id="@e.Emp_id" class="btn btn-primary" >Update</a>
+                    <a asp-action="DeleteOfEmployees" asp-controller="Employee" asp-route-id="@e.Emp_id" class="btn btn-primary" style="background-color:red">Delete</a>
+                    <a asp-action="ViewOfTasks" asp-controller="Employee" asp-route-id="@e.Emp_id" class="btn btn-primary" style="background-color:indigo">View All Tasks</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a asp-action="AddOfEmployee" asp-controller="Employee" class="btn btn-primary">Add Employee</a>

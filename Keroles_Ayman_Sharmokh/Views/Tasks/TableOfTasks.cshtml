@@ -1,0 +1,36 @@
+﻿@model IEnumerable<Keroles_Ayman_Sharmokh.Models.Taask>
+@{
+    ViewData["Title"] = "TableOfTasks";
+}
+
+<h1>TableOfTasks</h1>
+
+<table class="table table-bordered table-borderless">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Employee_Id</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var t in Model)
+        {
+            <tr>
+                <td>@t.Task_Id</td>
+                <td>@t.Task_Name</td>
+                <td>@t.Task_Description</td>
+                <td>@t.Task_Status</td>
+                <td>@t.Employee_Id</td>
+                <td>
+                    <a asp-action="UpdateOfTasks" asp-controller="Tasks" asp-route-id="@t.Task_Id" class="btn btn-primary">Update</a>
+                    <a asp-action="DeleteOfTasks" asp-controller="Tasks" asp-route-id="@t.Task_Id" class="btn btn-primary" style="background-color:red">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a asp-action="AddOfTasks" asp-controller="Tasks" class="btn btn-primary">Add Task</a>

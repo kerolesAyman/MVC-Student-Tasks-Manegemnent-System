@@ -1,0 +1,37 @@
+﻿@model Employee
+@{
+    ViewData["Title"] = "UpdateOfEmployee";
+}
+
+<h1>UpdateOfEmployee</h1>
+
+<form method="post">
+    <div asp-validation-summary="All" class="alert-danger"></div>
+    <input asp-for="Emp_id" type="hidden"/>
+    <label asp-for="Emp_Name"></label>
+    <input asp-for="Emp_Name" />
+    <br />
+    <span asp-validation-for="Emp_Name"></span>
+    <br /><br />
+    <label asp-for="Emp_Email"></label>
+    <input asp-for="Emp_Email" />
+    <br />
+    <span asp-validation-for="Emp_Email"></span>
+    <br /><br />
+    <label asp-for="Emp_Phone"></label>
+    <input asp-for="Emp_Phone" />
+    <br />
+    <span asp-validation-for="Emp_Phone"></span>
+    <br /><br />
+    <label asp-for="Emp_Password"></label>
+    <input asp-for="Emp_Password" />
+    <br />
+    <span asp-validation-for="Emp_Password"></span>
+    <br /><br />
+    <button type="submit" class="btn btn-primary">submit</button>
+</form>
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial">
+    </partial>
+}

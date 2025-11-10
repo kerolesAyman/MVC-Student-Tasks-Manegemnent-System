@@ -1,0 +1,27 @@
+﻿@model IEnumerable<Keroles_Ayman_Sharmokh.Models.Taask>
+@{
+    ViewData["Title"] = "ViewOfTasks";
+}
+
+<h1>ViewOfTasks</h1>
+
+<table class="table table-bordered table-borderless">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+           
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td>@t.Task_Id</td>
+                <td>@t.Task_Name</td>
+               
+            </tr>
+        }
+    </tbody>
+</table>
+<a asp-action="TableOfEmployee" asp-controller="Employee" class="btn btn-primary">Back</a>
